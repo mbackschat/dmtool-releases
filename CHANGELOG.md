@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 
 **Headline topics only.** An entry names the capabilities and breaking changes a user would notice, not every fix behind them; the source repo's git history is the complete record.
 
+## [0.16.0] — kernel 31.3.1 (A12 Tools 2026.06-ext2)
+
+### Added
+
+- **Possible-cause filters on rules.** `rule add` and `apply` take `possibleCauses`, the entities a fired rule may name as its cause, by absolute path; they are stored as A12's relative entries, read back, and carried across a field or group rename or move. The portable checker states A12's filter classes.
+- **`model eval` and `rule eval` report each message's possibly-causing entities** (`possiblyCausing`), in A12's groups.
+- **Change notes.** `meta --change-note` and `--remove-change-note` set or remove A12's note on an element.
+- **A computation's `errorCode`** in `computation add` and `computation modify`, read back by `computation read`.
+- **`model describe` shows each field's `required` flag and `typedef`**, and points to `model report` for the rules.
+- **`field modify` and `typedef modify` warn when they drop config.** A spec carrying a type replaces the whole per-kind config, so each key it left out and lost is reported as `RK_MODIFY_REMOVES_CONFIG` with its old value; `schema typedef modify` now describes the modify contract.
+
+### Changed
+
+- **BREAKING:** targets A12 Kernel `31.3.1` / A12 Tools `2026.06-ext2` and writes the DM `29.8.0` model format, which kernel 31.1.1 cannot read; models down to `29.4.0` still load.
+- **BREAKING:** a spec's `kind` takes the one spelling `field read` and `typedef read` report: `DATE_TIME`, `DATE_RANGE`, `DATE_FRAGMENT` and `ENUMERATION`. The compact `DATETIME`, `DATERANGE`, `DATEFRAGMENT`, `ENUM` and case variants such as `string` are refused with the spelling to use.
+- **BREAKING:** a computation's suppressed warnings are A12's `additionalParserInformation` preamble (`@SuppressWarning(<codes>)`). The `errorCodesToSuppress` key is gone from the computation specs and from `computation read`, so a spec that still carries it is refused as an unrecognized key.
+- **`dmtool manifest` returns an index:** one entry per verb (name, schema pointer, description), about a fourteenth of the full document. `dmtool manifest <target> [<op>]` returns the full entries of those verbs, and `dmtool manifest --full` restores the previous whole-tree output.
+- `rejectBefore1900` is deprecated and has no effect, because A12 no longer evaluates `youngerThan1900Check`. It is still accepted and read back, and it no longer refuses a year-free format.
+
 ## [0.15.0] — kernel 31.1.1 (A12 Tools 2026.06-ext1)
 
 ### Added

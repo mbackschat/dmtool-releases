@@ -6,7 +6,7 @@ This repository is the **public distribution** — release-only (binaries + the 
 
 > **Not an official A12 / mgm artifact.** `dmtool` is an independent tool built against the public A12 Kernel.
 
-This release targets **A12 Kernel 31.1.1** (A12 Tools distribution **2026.06-ext1**) — reported by `dmtool --version` and `dmtool manifest`, and recorded per entry in the [`CHANGELOG`](CHANGELOG.md).
+This release targets **A12 Kernel 31.3.1** (A12 Tools distribution **2026.06-ext2**) — reported by `dmtool --version` and `dmtool manifest`, and recorded per entry in the [`CHANGELOG`](CHANGELOG.md).
 
 ## Documentation
 
@@ -183,7 +183,7 @@ A worked session is in [`examples/cli-mcp.md`](examples/cli-mcp.md).
 Discover the whole surface from the binary alone (these need no model):
 
 ```sh
-dmtool manifest                 # every verb × parameter + a worked example, as JSON
+dmtool manifest                 # every verb, one line each, as JSON; `manifest <target>` adds params + examples
 dmtool operators                # the A12 DSL operator catalogue (or `operators <Name>` for one)
 dmtool patterns                 # validation idioms — date-order, required-when, … (or `patterns <id>`)
 dmtool schema rule check        # a verb's exact input / output shape
@@ -311,11 +311,11 @@ Product implementation.
 
 | Language | Files | Lines | Code | Comments | Blanks |
 |---|---:|---:|---:|---:|---:|
-| Java | 550 | 81630 | 54672 | 18714 | 8244 |
+| Java | 563 | 82938 | 55522 | 19005 | 8411 |
 | JavaScript | 1 | 107 | 72 | 25 | 10 |
-| Kotlin | 350 | 70673 | 42307 | 22844 | 5522 |
-| TypeScript | 11 | 1808 | 1398 | 240 | 170 |
-| **Total** | **912** | **154218** | **98449** | **41823** | **13946** |
+| Kotlin | 364 | 71730 | 42945 | 23144 | 5641 |
+| TypeScript | 11 | 1849 | 1419 | 259 | 171 |
+| **Total** | **939** | **156624** | **99958** | **42433** | **14233** |
 
 ### Verification
 
@@ -324,11 +324,11 @@ Automated tests, laws, differentials, consumer checks, and their support code.
 | Language | Files | Lines | Code | Comments | Blanks |
 |---|---:|---:|---:|---:|---:|
 | HTML | 4 | 101 | 56 | 45 | 0 |
-| Java | 1313 | 201796 | 139954 | 38850 | 22992 |
+| Java | 1349 | 205028 | 142379 | 39179 | 23470 |
 | JavaScript | 12 | 1036 | 666 | 266 | 104 |
-| Kotlin | 1567 | 224968 | 167664 | 36426 | 20878 |
-| TypeScript | 30 | 5273 | 4433 | 545 | 295 |
-| **Total** | **2926** | **433174** | **312773** | **76132** | **44269** |
+| Kotlin | 1583 | 227076 | 169353 | 36676 | 21047 |
+| TypeScript | 33 | 5367 | 4513 | 555 | 299 |
+| **Total** | **2981** | **438608** | **316967** | **76721** | **44920** |
 
 Maintainers regenerate these tables with the latest locmetry; release publishers compare them with fresh counts before any public mutation.
 <!-- source-statistics:dmtool:end -->
